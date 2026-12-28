@@ -1,0 +1,26 @@
+# Maven build output
+target/
+
+# Java compiled files
+*.class
+
+# Application logs
+*.log
+/logs/
+
+# Local database files
+*.dsdb
+*.wal
+/data/
+
+# IDE configuration
+.idea/
+*.iml
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
