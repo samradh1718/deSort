@@ -14,6 +14,7 @@
     <packaging>pom</packaging>
     
     <modules>
+        <module>desort-engine</module>
         <module>desort-cli</module>
     </modules>
 
