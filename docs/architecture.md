@@ -158,3 +158,87 @@ testing, security, logging and supporting utilities.
 - [ ] Query processing
 - [ ] Transaction management
 - [ ] Networking
+
+## Interactive Shell Architecture
+
+### Overview
+
+The interactive shell provides the command-line interface
+for deSort.
+
+It runs inside the desort-cli Maven module and manages
+interactive sessions through a Read-Evaluate-Print Loop
+(REPL).
+
+### Components
+
+| Component | Responsibility |
+|-----------|----------------|
+| Main | Application startup and process-level error handling |
+| Shell | Interactive session and command dispatch |
+| BufferedReader | Buffered character input |
+| PrintWriter | Character output |
+| Bash launcher | Locating and executing the packaged CLI JAR |
+
+### Application Startup
+
+1. The user starts deSort.
+2. The launcher resolves the project directory.
+3. The launcher locates the packaged CLI JAR.
+4. The JVM invokes the Main class.
+5. Main initializes input and output streams.
+6. Main creates a Shell instance.
+7. Shell starts the interactive command loop.
+
+### REPL Lifecycle
+
+1. Display the shell prompt.
+2. Read a line of input.
+3. Detect end-of-file.
+4. Remove surrounding whitespace.
+5. Ignore blank input.
+6. Identify and dispatch the command.
+7. Display the response.
+8. Continue until shutdown.
+
+### Command Classification
+
+The shell currently recognizes three categories of input.
+
+- Supported built-in commands
+- Unknown dot-prefixed commands
+- SQL and other input
+
+SQL execution is reserved for future engine development.
+
+### Error Handling
+
+Input and output failures are propagated through IOException.
+
+The application entry point handles these failures,
+reports errors through the standard error stream and
+terminates with a non-zero exit status.
+
+### Exit Status
+
+| Code | Meaning |
+|------|---------|
+| 0 | Normal termination or end-of-file |
+| 1 | Shell input or output failure |
+
+### Design Principles
+
+- Separation of concerns
+- Constructor-based dependency injection
+- Testable input and output handling
+- Explicit failure reporting
+- Minimal external dependencies
+- Independent CLI and engine responsibilities
+
+### Future Integration
+
+The CLI will eventually submit SQL statements to the
+database engine through a defined interface.
+
+SQL parsing, query planning, execution and storage
+will remain engine responsibilities.
