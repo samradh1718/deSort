@@ -1,106 +1,97 @@
-# deSort
+## Current Development Status
 
-A relational database management system being built
-from scratch in Java 21.
+deSort is under active development.
 
-## Project Overview
+| Phase | Description | Status |
+|-------|-------------|--------|
+| 1 | Project Foundation and Architecture | Completed |
+| 2 | Interactive Database Shell | Implemented |
 
-deSort is an experimental relational database engine
-designed to explore database internals, storage systems,
-query processing, concurrency and transaction management.
+The current implementation provides an interactive
+command-line shell with built-in commands, input handling,
+error reporting and graceful shutdown.
 
-The core database components will be implemented without
-relying on an existing database engine.
-
-## Project Status
-
-Currently under active development.
-
-### Implemented
-
-- Maven multi-module architecture
-- CLI application entry point
-- Executable JAR packaging
-- JUnit 5 testing infrastructure
-- CLI welcome message unit test
-
-### Planned Features
-
-- Interactive SQL shell
-- Custom binary storage engine
-- 8 KB slotted pages
-- B+ Tree indexing
-- SQL lexer and parser
-- Volcano query execution engine
-- Write-Ahead Logging (WAL)
-- Multi-Version Concurrency Control (MVCC)
-- Transaction management
-- Crash recovery
-- TCP-based client-server architecture
-- JDBC, Python and Node.js drivers
-- deSort Studio desktop application
+SQL parsing, query execution and persistent data storage
+are planned for subsequent development phases.
 
 ## Technology Stack
 
-| Component | Technology |
-|-----------|------------|
-| Language | Java 21 |
-| Build Tool | Apache Maven |
-| Testing | JUnit 5 |
-| Test Runner | Maven Surefire |
-| Development Environment | Ubuntu 24.04, WSL2 |
-| Editor | VS Code |
-| Version Control | Git |
+- Java 21
+- Apache Maven
+- JUnit 5
+- Bash
+- Git
 
-## Getting Started
-
-### Prerequisites
+## Prerequisites
 
 - JDK 21
 - Apache Maven
 - Git
+- Bash for the Linux and WSL launcher
 
-### Clone the Repository
+## Build the Project
 
 ```bash
 git clone https://github.com/samradh1718/deSort.git
 cd deSort
+mvn clean verify
 ```
 
-### Build the Project
+## Start deSort
+
+### Using the Bash launcher
+
+From the project root, run
 
 ```bash
-mvn clean package
+./bin/desort
 ```
 
-### Run the Application
+### Using the executable JAR
 
 ```bash
 java -jar desort-cli/target/desort-cli-0.1.0-SNAPSHOT.jar
 ```
 
-### Run Tests
+## Interactive Shell
 
-```bash
-mvn test
+```text
+Welcome to deSort
+version 0.1.0-SNAPSHOT
+desort> .help
+Available commands
+.help     Show available commands
+.version  Show the deSort version
+.exit     Exit deSort
+desort> .version
+0.1.0-SNAPSHOT
+desort> .exit
+Goodbye!
 ```
 
-## Development Roadmap
+## Supported Commands
 
-- [x] Project setup and architecture planning
-- [x] CLI module initialization
-- [x] Automated testing setup
-- [ ] Interactive database shell
-- [ ] In-memory storage engine
-- [ ] Persistent storage engine
-- [ ] SQL processing
-- [ ] Indexing and query optimization
-- [ ] Transactions and recovery
-- [ ] Networking and connectivity
-- [ ] Desktop management interface
+| Command | Description |
+|---------|-------------|
+| `.help` | Display available commands |
+| `.version` | Display the current deSort version |
+| `.exit` | Exit the interactive shell |
 
-## Author
+## Run Tests
 
-Samradh Dubey
+Run the complete project test suite
 
-GitHub: https://github.com/samradh1718
+```bash
+mvn clean verify
+```
+
+Run the CLI tests and required modules
+
+```bash
+mvn -pl desort-cli -am clean test
+```
+
+## Documentation
+
+- [Database Architecture](docs/architecture.md)
+- [Interactive Shell](docs/interactive-shell.md)
