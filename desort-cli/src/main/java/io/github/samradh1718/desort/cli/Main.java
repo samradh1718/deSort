@@ -12,7 +12,7 @@ public class Main{
 
     public static void main(String[] args) throws IOException{
         System.out.println(getWelcomeMessage());
-        System.out.println("version 0.1.0-SNAPSHOT");
+        System.out.println("version " + Shell.VERSION);
 
         var input=new InputStreamReader(
             System.in,

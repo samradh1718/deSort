@@ -8,6 +8,8 @@ import java.io.Writer;
 
 public final class Shell {
 
+    static final String VERSION = "0.1.0-SNAPSHOT";
+
     private final BufferedReader input;
     private final PrintWriter output;
 
@@ -26,21 +28,43 @@ public final class Shell {
         return input.readLine();
     }
 
-    public void run() throws IOException{
+    private void printHelp() {
+        output.println("Available commands");
+        output.println(".help     Show available commands");
+        output.println(".version  Show the deSort version");
+        output.println(".exit     Exit deSort");
+    }
 
-        while(true){
-            String command=readCommand();
+    public void run() throws IOException {
 
-            if(command==null || command.strip().equals(".exit")){
+        while (true) {
+
+            String line = readCommand();
+
+            if (line == null) {
                 output.println("Goodbye!");
                 return;
             }
 
-            if(command.isBlank()){
+            String command = line.strip();
+
+            if (command.isEmpty()) {
                 continue;
             }
 
-            output.println("Received: "+command);
+            switch (command) {
+
+                case ".help" -> printHelp();
+
+                case ".version" -> output.println(VERSION);
+
+                case ".exit" -> {
+                    output.println("Goodbye!");
+                    return;
+                }
+
+                default -> output.println("Received: " + line);
+            }
         }
     }
 }

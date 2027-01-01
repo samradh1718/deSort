@@ -51,4 +51,75 @@ class ShellTest{
 
         assertEquals(expected,captured.toString());
     }
+
+    @Test
+
+    void ShouldDisplayVersionAndContinueRunning() throws IOException{
+
+        //arrange
+        StringReader input=new StringReader(".version\n.exit\n");
+        StringWriter captured=new StringWriter();
+
+        Shell shell=new Shell(input,captured);
+
+        //act
+        shell.run();
+
+        //asert
+        String nl=System.lineSeparator();
+
+        String expected="desort> " + Shell.VERSION +nl + "desort> Goodbye!" + nl;
+
+        assertEquals(expected,captured.toString());
+    }
+
+    @Test
+    void shouldDisplayHelpAndContinueRunning() throws IOException{
+        StringReader input=new StringReader(
+            ".help\n.version\n.exit\n"
+        );
+
+        StringWriter captured=new StringWriter();
+        Shell shell =new Shell(input,captured);
+
+        //act
+        shell.run();
+
+        //assert
+
+        String nl = System.lineSeparator();
+
+        String expected = "desort> Available commands" + nl
+            + ".help     Show available commands" + nl
+            + ".version  Show the deSort version" + nl
+            + ".exit     Exit deSort" + nl
+            + "desort> " + Shell.VERSION + nl
+            + "desort> Goodbye!" + nl;
+
+         assertEquals(expected, captured.toString());
+    }
+    @Test
+void shouldHandleCommandsWithSurroundingWhitespace()
+        throws IOException {
+
+    // Arrange
+    StringReader input = new StringReader(
+            "   .version   \n   .exit   \nignored\n"
+    );
+
+    StringWriter captured = new StringWriter();
+
+    Shell shell = new Shell(input, captured);
+
+    // Act
+    shell.run();
+
+    // Assert
+    String nl = System.lineSeparator();
+
+    String expected = "desort> " + Shell.VERSION + nl
+            + "desort> Goodbye!" + nl;
+
+    assertEquals(expected, captured.toString());
+}
 }
