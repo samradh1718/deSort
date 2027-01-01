@@ -122,4 +122,58 @@ void shouldHandleCommandsWithSurroundingWhitespace()
 
     assertEquals(expected, captured.toString());
 }
+
+@Test
+void shouldHandleUnknownCommand() throws IOException {
+
+    // Arrange
+    StringReader input = new StringReader(
+            ".unknown\n.exit\n"
+    );
+
+    StringWriter captured = new StringWriter();
+
+    Shell shell = new Shell(input, captured);
+
+    // Act
+    shell.run();
+
+    // Assert
+    String nl = System.lineSeparator();
+
+    String expected =
+            "desort> Unknown command. Type .help for available commands."
+            + nl
+            + "desort> Goodbye!"
+            + nl;
+
+    assertEquals(expected, captured.toString());
+}
+
+@Test
+void shouldDisplaySqlPlaceholder() throws IOException {
+
+    // Arrange
+    StringReader input = new StringReader(
+            "SELECT * FROM students;\n.exit\n"
+    );
+
+    StringWriter captured = new StringWriter();
+
+    Shell shell = new Shell(input, captured);
+
+    // Act
+    shell.run();
+
+    // Assert
+    String nl = System.lineSeparator();
+
+    String expected =
+            "desort> SQL execution is not implemented yet."
+            + nl
+            + "desort> Goodbye!"
+            + nl;
+
+    assertEquals(expected, captured.toString());
+}
 }

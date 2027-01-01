@@ -15,17 +15,33 @@ public final class Shell {
 
     public Shell(Reader input, Writer output) {
         this.input = new BufferedReader(input);
-        this.output = new PrintWriter(output, true);
+
+        if (output instanceof PrintWriter writer) {
+            this.output = writer;
+        } else {
+            this.output = new PrintWriter(output, true);
+        }
     }
 
-    void printPrompt() {
+    private void checkOutput() throws IOException {
+        if (output.checkError()) {
+            throw new IOException("Cannot write shell output.");
+        }
+    }
+
+    void printPrompt() throws IOException {
         output.print("desort> ");
-        output.flush();
+        checkOutput();
     }
 
     String readCommand() throws IOException {
         printPrompt();
         return input.readLine();
+    }
+
+    private void printGoodbye() throws IOException {
+        output.println("Goodbye!");
+        checkOutput();
     }
 
     private void printHelp() {
@@ -35,14 +51,20 @@ public final class Shell {
         output.println(".exit     Exit deSort");
     }
 
+    private void handleOtherInput(String command) {
+        if (command.startsWith(".")) {
+            output.println("Unknown command. Type .help for available commands.");
+        } else {
+            output.println("SQL execution is not implemented yet.");
+        }
+    }
+
     public void run() throws IOException {
-
         while (true) {
-
             String line = readCommand();
 
             if (line == null) {
-                output.println("Goodbye!");
+                printGoodbye();
                 return;
             }
 
@@ -53,17 +75,13 @@ public final class Shell {
             }
 
             switch (command) {
-
                 case ".help" -> printHelp();
-
                 case ".version" -> output.println(VERSION);
-
                 case ".exit" -> {
-                    output.println("Goodbye!");
+                    printGoodbye();
                     return;
                 }
-
-                default -> output.println("Received: " + line);
+                default -> handleOtherInput(command);
             }
         }
     }
