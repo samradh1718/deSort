@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -eu
+
+script=$(realpath -- "$0")
+root=$(dirname -- "$(dirname -- "$script")")
+
+if ! command -v java >/dev/null; then
+    echo "deSort: Java 21 is required. Check your PATH." >&2
+    exit 1
+fi
+
+shopt -s nullglob
+
+jars=("$root"/desort-cli/target/desort-cli-*.jar)
+
+if (( ${#jars[@]} != 1 )); then
+    echo "deSort: expected exactly one CLI JAR." >&2
+    echo "Run mvn clean verify in $root" >&2
+    exit 1
+fi
+
+exec java -jar "${jars[0]}" "$@"
